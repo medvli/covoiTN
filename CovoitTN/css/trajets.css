@@ -1,0 +1,91 @@
+
+@layer components {
+  .trip-card h3 {
+    margin-bottom: 12px;
+  }
+
+  .trip-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 15px 0;
+    font-weight: 700;
+  }
+
+  .trip-meta {
+    color: var(--color-muted);
+    font-size: .92rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+  }
+
+  .price {
+    color: var(--color-primary);
+    font-weight: 800;
+    font-size: 1.35rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 5px 10px;
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    border-radius: 30px;
+    font-size: .8rem;
+    font-weight: 700;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--color-muted);
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+  }
+}
+
+/* =============== TRAJETS 3D =============== */
+
+.trip-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  background:
+    linear-gradient(145deg, var(--color-white), var(--color-secondary));
+}
+
+.trip-card::before {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  top: -75px;
+  right: -65px;
+  border-radius: 50%;
+  background: rgba(8, 127, 91, .10);
+  transition: transform .4s ease;
+}
+
+.trip-card:hover::before {
+  transform: scale(1.8);
+}
+
+.trip-card h3,
+.trip-route,
+.trip-meta,
+.trip-card .btn {
+  position: relative;
+  transform: translateZ(12px);
+}
+
+.trip-card:hover {
+  transform: perspective(900px) rotateY(-3deg) translateY(-8px);
+}
+
+.badge {
+  box-shadow: 0 4px 12px rgba(8, 127, 91, .10);
+}

@@ -1,0 +1,101 @@
+
+@layer components {
+  .hero {
+    background: linear-gradient(120deg, #075b43, #11966b);
+    color: white;
+    padding: 90px 0;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .hero p {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #e4fff1;
+  }
+
+  .search-box {
+    max-width: 900px;
+    margin: 30px auto 0;
+    background: white;
+    color: #24332d;
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+}
+
+@media (max-width: 850px) {
+  .search-box {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 60px 0;
+  }
+
+  .search-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =============== ACCUEIL 3D =============== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,.15), transparent 25%),
+    linear-gradient(125deg, #064b38, #087f5b 55%, #11966b);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  top: -150px;
+  right: -80px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(255,255,255,.035),
+    0 0 0 75px rgba(255,255,255,.025);
+  z-index: -1;
+  animation: heroFloat 8s ease-in-out infinite alternate;
+}
+
+.hero h1 {
+  text-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+.search-box {
+  position: relative;
+  transform: perspective(1000px) rotateX(2deg);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.search-box:hover {
+  transform: perspective(1000px) rotateX(0deg) translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0,0,0,.2);
+}
+
+@keyframes heroFloat {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-25px, 25px, 0) rotate(20deg);
+  }
+}
