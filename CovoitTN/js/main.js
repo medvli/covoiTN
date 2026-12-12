@@ -1,2 +1,18 @@
-import {trips} from './trips.js';
-const $=s=>document.querySelector(s),say=t=>{$('#announcer').textContent=t};const menu=$('#menu'),nav=$('#nav'),theme=$('#theme');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('nav--open',open);say(open?'Menu ouvert':'Menu fermé')});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('nav--open')){nav.classList.remove('nav--open');menu.setAttribute('aria-expanded','false');menu.focus()}});document.querySelectorAll('.nav__link').forEach(a=>{if(a.getAttribute('href')===location.pathname.split('/').pop()||(location.pathname.endsWith('/')&&a.getAttribute('href')==='index.html'))a.setAttribute('aria-current','page')});const filters=$('#filters');if(filters){const apply=()=>{let count=0;document.querySelectorAll('#trips .trip-card').forEach(card=>{const visible=(!$('#from').value||card.dataset.from===$('#from').value.toLocaleLowerCase('fr'))&&(!$('#to').value||card.dataset.to===$('#to').value.toLocaleLowerCase('fr'));card.hidden=!visible;if(visible)count++});$('#count').textContent=`${count} trajet${count>1?'s':''} disponible${count>1?'s':''}`};filters.addEventListener('submit',e=>{e.preventDefault();apply()});filters.addEventListener('reset',()=>setTimeout(apply,0))}if($('#route')){const value=Number(new URLSearchParams(location.search).get('id'));const id=Number.isInteger(value)&&value>=1&&value<=6?value:1;const t=trips[id-1];$('#route').textContent=`${t.depart} → ${t.arrivee}`;$('#time').textContent=t.heure;$('#driver').textContent=`Conducteur : ${t.conducteur}`;$('#seats').textContent=`${t.places} places`;$('#price').textContent=`${t.prix} DT`;const pic=$('#detail-image');pic.querySelector('img').src=`assets/trajet-${id}-400.webp`;pic.querySelector('img').srcset=`assets/trajet-${id}-400.webp 400w, assets/trajet-${id}-800.webp 800w`;pic.querySelector('source').srcset=`assets/trajet-${id}-800.webp 800w, assets/trajet-${id}-400.webp 400w`;$('#book').addEventListener('click',()=>{$('#book-status').textContent='Simulation terminée : aucune réservation réelle.'})}for(const id of ['offer','contact']){const form=$('#'+id);if(!form)continue;form.addEventListener('submit',e=>{e.preventDefault();let first=null;for(const input of form.querySelectorAll('[required]')){const err=$('#'+input.id+'-error');let msg='';if(!input.value.trim())msg='Ce champ est obligatoire.';else if(input.validity.typeMismatch)msg='Adresse e-mail invalide.';else if(input.validity.rangeUnderflow||input.validity.rangeOverflow)msg='Valeur hors des limites autorisées.';else if(input.value.trim().length<input.minLength&&input.minLength>0)msg=`Minimum ${input.minLength} caractères.`;input.setAttribute('aria-invalid',String(Boolean(msg)));err.textContent=msg;if(msg&&!first)first=input}if(first){$('#form-status').textContent='Veuillez corriger les champs signalés.';first.focus();return}$('#form-status').textContent=id==='offer'?'Trajet validé localement, non publié.':'Message validé localement, non envoyé.';form.reset();form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'))})}
+
+const menuButton = document.querySelector("#menu-toggle");
+const navigation = document.querySelector("#navigation");
+
+if (menuButton && navigation) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+}
+
+const currentPage = window.location.pathname.split("/").pop();
+
+document.querySelectorAll(".nav a").forEach(link => {
+  if (link.getAttribute("href") === currentPage) {
+    link.classList.add("active");
+  }
+});

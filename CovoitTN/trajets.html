@@ -1,1 +1,72 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CovoitTN, démonstration de covoiturage en Tunisie."><title>Trajets | CovoitTN</title><link rel="icon" href="assets/car.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script defer src="js/theme.js"></script><script type="module" src="js/main.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="site-header"><div class="container site-header__row"><a class="brand" href="index.html"><img src="assets/car.svg" alt="" width="34" height="34"> CovoitTN</a><button class="btn btn--secondary site-header__menu" id="menu" type="button" aria-controls="nav" aria-expanded="false">☰ Menu</button><nav class="nav" id="nav" aria-label="Navigation principale"><a class="nav__link" href="index.html">Accueil</a><a class="nav__link" href="trajets.html">Trajets</a><a class="nav__link" href="detail.html">Détail</a><a class="nav__link" href="proposer.html">Proposer</a><a class="nav__link" href="contact.html">Contact</a></nav><button class="btn btn--secondary" id="theme" type="button" aria-pressed="false" aria-label="Activer le mode sombre">◐</button></div></header><main id="main"><section class="section container"><h1>Rechercher un trajet</h1><form class="filters" id="filters" role="search"><div class="field"><label for="from">Départ</label><select id="from"><option value="">Toutes les villes</option><option>Monastir</option><option>Nabeul</option><option>Sfax</option><option>Sousse</option><option>Tunis</option></select></div><div class="field"><label for="to">Destination</label><select id="to"><option value="">Toutes les villes</option><option>Bizerte</option><option>Gabès</option><option>Sfax</option><option>Sousse</option><option>Tunis</option></select></div><button class="btn" type="submit">Rechercher</button><button class="btn btn--secondary" type="reset">Effacer</button></form><p id="count" role="status" aria-live="polite">6 trajets disponibles</p><div class="grid" id="trips"><article class="trip-card" data-from="tunis" data-to="sfax"><picture><source type="image/webp" media="(min-width: 650px)" srcset="assets/trajet-1-800.webp 800w, assets/trajet-1-400.webp 400w" sizes="(min-width: 1000px) 33vw, 50vw"><img src="assets/trajet-1-400.webp" srcset="assets/trajet-1-400.webp 400w, assets/trajet-1-800.webp 800w" sizes="(min-width: 1000px) 33vw, (min-width: 650px) 50vw, 100vw" width="800" height="500" loading="lazy" decoding="async" alt="Illustration d’une voiture de covoiturage"></picture><div class="trip-card__body"><span class="badge">3 places</span><h3 class="trip-card__title">Tunis → Sfax</h3><p>08:00 · Conducteur : Amine</p><div class="trip-card__bottom"><strong>25 DT</strong><a class="btn" href="detail.html?id=1">Voir le détail</a></div></div></article><article class="trip-card" data-from="sousse" data-to="tunis"><picture><source type="image/webp" media="(min-width: 650px)" srcset="assets/trajet-2-800.webp 800w, assets/trajet-2-400.webp 400w" sizes="(min-width: 1000px) 33vw, 50vw"><img src="assets/trajet-2-400.webp" srcset="assets/trajet-2-400.webp 400w, assets/trajet-2-800.webp 800w" sizes="(min-width: 1000px) 33vw, (min-width: 650px) 50vw, 100vw" width="800" height="500" loading="lazy" decoding="async" alt="Illustration d’une voiture de covoiturage"></picture><div class="trip-card__body"><span class="badge">2 places</span><h3 class="trip-card__title">Sousse → Tunis</h3><p>09:30 · Conducteur : Sarra</p><div class="trip-card__bottom"><strong>18 DT</strong><a class="btn" href="detail.html?id=2">Voir le détail</a></div></div></article><article class="trip-card" data-from="sfax" data-to="gabès"><picture><source type="image/webp" media="(min-width: 650px)" srcset="assets/trajet-3-800.webp 800w, assets/trajet-3-400.webp 400w" sizes="(min-width: 1000px) 33vw, 50vw"><img src="assets/trajet-3-400.webp" srcset="assets/trajet-3-400.webp 400w, assets/trajet-3-800.webp 800w" sizes="(min-width: 1000px) 33vw, (min-width: 650px) 50vw, 100vw" width="800" height="500" loading="lazy" decoding="async" alt="Illustration d’une voiture de covoiturage"></picture><div class="trip-card__body"><span class="badge">3 places</span><h3 class="trip-card__title">Sfax → Gabès</h3><p>14:00 · Conducteur : Youssef</p><div class="trip-card__bottom"><strong>15 DT</strong><a class="btn" href="detail.html?id=3">Voir le détail</a></div></div></article><article class="trip-card" data-from="monastir" data-to="sousse"><picture><source type="image/webp" media="(min-width: 650px)" srcset="assets/trajet-4-800.webp 800w, assets/trajet-4-400.webp 400w" sizes="(min-width: 1000px) 33vw, 50vw"><img src="assets/trajet-4-400.webp" srcset="assets/trajet-4-400.webp 400w, assets/trajet-4-800.webp 800w" sizes="(min-width: 1000px) 33vw, (min-width: 650px) 50vw, 100vw" width="800" height="500" loading="lazy" decoding="async" alt="Illustration d’une voiture de covoiturage"></picture><div class="trip-card__body"><span class="badge">2 places</span><h3 class="trip-card__title">Monastir → Sousse</h3><p>07:45 · Conducteur : Mariem</p><div class="trip-card__bottom"><strong>8 DT</strong><a class="btn" href="detail.html?id=4">Voir le détail</a></div></div></article><article class="trip-card" data-from="tunis" data-to="bizerte"><picture><source type="image/webp" media="(min-width: 650px)" srcset="assets/trajet-5-800.webp 800w, assets/trajet-5-400.webp 400w" sizes="(min-width: 1000px) 33vw, 50vw"><img src="assets/trajet-5-400.webp" srcset="assets/trajet-5-400.webp 400w, assets/trajet-5-800.webp 800w" sizes="(min-width: 1000px) 33vw, (min-width: 650px) 50vw, 100vw" width="800" height="500" loading="lazy" decoding="async" alt="Illustration d’une voiture de covoiturage"></picture><div class="trip-card__body"><span class="badge">4 places</span><h3 class="trip-card__title">Tunis → Bizerte</h3><p>16:00 · Conducteur : Ahmed</p><div class="trip-card__bottom"><strong>12 DT</strong><a class="btn" href="detail.html?id=5">Voir le détail</a></div></div></article><article class="trip-card" data-from="nabeul" data-to="tunis"><picture><source type="image/webp" media="(min-width: 650px)" srcset="assets/trajet-6-800.webp 800w, assets/trajet-6-400.webp 400w" sizes="(min-width: 1000px) 33vw, 50vw"><img src="assets/trajet-6-400.webp" srcset="assets/trajet-6-400.webp 400w, assets/trajet-6-800.webp 800w" sizes="(min-width: 1000px) 33vw, (min-width: 650px) 50vw, 100vw" width="800" height="500" loading="lazy" decoding="async" alt="Illustration d’une voiture de covoiturage"></picture><div class="trip-card__body"><span class="badge">3 places</span><h3 class="trip-card__title">Nabeul → Tunis</h3><p>11:15 · Conducteur : Inès</p><div class="trip-card__bottom"><strong>14 DT</strong><a class="btn" href="detail.html?id=6">Voir le détail</a></div></div></article></div></section></main><footer class="footer"><div class="container">CovoitTN · Projet pédagogique, trajets fictifs · Aucun paiement réel</div></footer><div class="sr-only" id="announcer" role="status" aria-live="polite"></div></body></html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CovoitTN - Trajets</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/listings.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="container navbar">
+    <a href="index.html" class="logo">Covoit<span>TN</span></a>
+
+    <button id="menu-toggle" class="menu-toggle"
+      aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+    <nav id="navigation" class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="trajets.html">Trajets</a>
+      <a href="proposer.html">Proposer</a>
+      <a href="contact.html">Contact</a>
+      <button id="theme-toggle" class="btn btn-outline" type="button">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="section container">
+  <div class="section-header">
+    <h1>Rechercher un trajet</h1>
+    <p class="text-muted">Trouvez votre prochain voyage en Tunisie.</p>
+  </div>
+
+  <form id="filters" class="card">
+    <div class="grid">
+      <div class="form-group">
+        <label for="from">Ville de départ</label>
+        <input id="from" class="form-control" placeholder="Tunis">
+      </div>
+
+      <div class="form-group">
+        <label for="to">Destination</label>
+        <input id="to" class="form-control" placeholder="Sfax">
+      </div>
+
+      <div class="form-group">
+        <label for="date">Date</label>
+        <input id="date" type="date" class="form-control">
+      </div>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Filtrer</button>
+    <button class="btn btn-outline" id="reset-filters" type="button">Réinitialiser</button>
+  </form>
+
+  <p class="mt-20 mb-20" id="count" aria-live="polite"></p>
+
+  <div id="trips" class="grid"></div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 CovoitTN - Tous droits réservés.</p>
+  </div>
+</footer>
+
+</body>
+</html>

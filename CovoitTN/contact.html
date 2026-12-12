@@ -1,1 +1,74 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CovoitTN, démonstration de covoiturage en Tunisie."><title>Contact | CovoitTN</title><link rel="icon" href="assets/car.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script defer src="js/theme.js"></script><script type="module" src="js/main.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="site-header"><div class="container site-header__row"><a class="brand" href="index.html"><img src="assets/car.svg" alt="" width="34" height="34"> CovoitTN</a><button class="btn btn--secondary site-header__menu" id="menu" type="button" aria-controls="nav" aria-expanded="false">☰ Menu</button><nav class="nav" id="nav" aria-label="Navigation principale"><a class="nav__link" href="index.html">Accueil</a><a class="nav__link" href="trajets.html">Trajets</a><a class="nav__link" href="detail.html">Détail</a><a class="nav__link" href="proposer.html">Proposer</a><a class="nav__link" href="contact.html">Contact</a></nav><button class="btn btn--secondary" id="theme" type="button" aria-pressed="false" aria-label="Activer le mode sombre">◐</button></div></header><main id="main"><section class="section container narrow"><h1>Contact</h1><p>Formulaire local, aucun message n’est envoyé.</p><form class="form" id="contact" novalidate><div class="field"><label for="name">Nom *</label><input id="name" name="name" required minlength="2" autocomplete="name"><small class="field__error" id="name-error"></small></div><div class="field"><label for="email">E-mail *</label><input id="email" type="email" name="email" required autocomplete="email" aria-describedby="email-error"><small class="field__error" id="email-error"></small></div><div class="field"><label for="message">Message *</label><textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="message-error"></textarea><small class="field__error" id="message-error"></small></div><button class="btn" type="submit">Valider</button><p id="form-status" role="status" aria-live="polite"></p></form></section></main><footer class="footer"><div class="container">CovoitTN · Projet pédagogique, trajets fictifs · Aucun paiement réel</div></footer><div class="sr-only" id="announcer" role="status" aria-live="polite"></div></body></html>
+<
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CovoitTN - Contact</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/contact.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="container navbar">
+    <a href="index.html" class="logo">Covoit<span>TN</span></a>
+
+    <button id="menu-toggle" class="menu-toggle"
+      aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+    <nav id="navigation" class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="trajets.html">Trajets</a>
+      <a href="proposer.html">Proposer</a>
+      <a href="contact.html">Contact</a>
+      <button id="theme-toggle" class="btn btn-outline" type="button">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="section container">
+  <div class="section-header">
+    <h1>Contactez-nous</h1>
+    <p class="text-muted">Une question ? Envoyez-nous un message.</p>
+  </div>
+
+  <form id="contact-form" class="form-card">
+
+    <div class="form-group">
+      <label for="name">Nom complet</label>
+      <input class="form-control" id="name" required minlength="2">
+    </div>
+
+    <div class="form-group">
+      <label for="email">Adresse e-mail</label>
+      <input type="email" class="form-control" id="email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Sujet</label>
+      <input class="form-control" id="subject" required>
+    </div>
+
+    <div class="form-group">
+      <label for="content">Message</label>
+      <textarea class="form-control" id="content"
+        rows="6" required minlength="10"></textarea>
+    </div>
+
+    <div id="contact-message" class="message" aria-live="polite"></div>
+
+    <button type="submit" class="btn btn-primary">
+      Envoyer le message
+    </button>
+  </form>
+</main>
+
+<footer class="footer">
+  <p>© 2026 CovoitTN</p>
+</footer>
+
+</body>
+</html>

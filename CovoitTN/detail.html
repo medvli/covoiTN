@@ -1,1 +1,54 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CovoitTN, démonstration de covoiturage en Tunisie."><title>Détail du trajet | CovoitTN</title><link rel="icon" href="assets/car.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script defer src="js/theme.js"></script><script type="module" src="js/main.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="site-header"><div class="container site-header__row"><a class="brand" href="index.html"><img src="assets/car.svg" alt="" width="34" height="34"> CovoitTN</a><button class="btn btn--secondary site-header__menu" id="menu" type="button" aria-controls="nav" aria-expanded="false">☰ Menu</button><nav class="nav" id="nav" aria-label="Navigation principale"><a class="nav__link" href="index.html">Accueil</a><a class="nav__link" href="trajets.html">Trajets</a><a class="nav__link" href="detail.html">Détail</a><a class="nav__link" href="proposer.html">Proposer</a><a class="nav__link" href="contact.html">Contact</a></nav><button class="btn btn--secondary" id="theme" type="button" aria-pressed="false" aria-label="Activer le mode sombre">◐</button></div></header><main id="main"><section class="section container"><a href="trajets.html">← Tous les trajets</a><div class="detail"><div id="detail-image"><picture><source type="image/webp" media="(min-width: 650px)" srcset="assets/trajet-1-800.webp 800w, assets/trajet-1-400.webp 400w" sizes="(min-width: 1000px) 33vw, 50vw"><img src="assets/trajet-1-400.webp" srcset="assets/trajet-1-400.webp 400w, assets/trajet-1-800.webp 800w" sizes="(min-width: 1000px) 33vw, (min-width: 650px) 50vw, 100vw" width="800" height="500" loading="lazy" decoding="async" alt="Illustration d’une voiture de covoiturage"></picture></div><div><span class="eyebrow">Votre trajet</span><h1 id="route">Tunis → Sfax</h1><p id="time">08:00</p><p id="driver">Conducteur : Amine</p><p id="seats">3 places</p><p class="price" id="price">25 DT</p><button class="btn" type="button" id="book">Simuler une réservation</button><p id="book-status" role="status" aria-live="polite"></p><p>Cette démonstration ne réalise aucune réservation.</p></div></div></section></main><footer class="footer"><div class="container">CovoitTN · Projet pédagogique, trajets fictifs · Aucun paiement réel</div></footer><div class="sr-only" id="announcer" role="status" aria-live="polite"></div></body></html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CovoitTN - Détails du trajet</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/detail.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="container navbar">
+    <a href="index.html" class="logo">Covoit<span>TN</span></a>
+
+    <button id="menu-toggle" class="menu-toggle"
+      aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+    <nav id="navigation" class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="trajets.html">Trajets</a>
+      <a href="proposer.html">Proposer</a>
+      <a href="contact.html">Contact</a>
+      <button id="theme-toggle" class="btn btn-outline" type="button">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="section container">
+  <div class="section-header">
+    <h1>Détails du trajet</h1>
+    <p class="text-muted">Consultez les informations et réservez votre place.</p>
+  </div>
+
+  <div id="trip-details" class="form-card">
+    <p>Chargement du trajet...</p>
+  </div>
+
+  <div id="booking-message" class="message" aria-live="polite"></div>
+
+  <a href="trajets.html" class="btn btn-outline mt-20">
+    Retour aux trajets
+  </a>
+</main>
+
+<footer class="footer">
+  <p>© 2026 CovoitTN</p>
+</footer>
+
+</body>
+</html>
